@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { color-scheme: dark; }
+html, body { height: 100%; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #e7e7ee;
+  background: #05060a;
+}
+
+/* --- Premium Venezuela flag backdrop --- */
+.flag-backdrop {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Base flag stripes */
+.flag-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  /* Yellow / Blue / Red stripes */
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(247, 198, 0, 0.85) 0%,
+      rgba(247, 198, 0, 0.85) 33.33%,
+      rgba(31, 78, 216, 0.85) 33.33%,
+      rgba(31, 78, 216, 0.85) 66.66%,
+      rgba(220, 38, 38, 0.85) 66.66%,
+      rgba(220, 38, 38, 0.85) 100%
+    );
+
+  /* “advanced” look: darken it a bit + depth */
+  filter: saturate(1.05) contrast(1.05) brightness(0.55);
+}
+
+/* Silk texture + vignette + depth shading */
+.flag-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -2;
+
+  background:
+    radial-gradient(900px 520px at 20% 20%, rgba(255,255,255,0.22), transparent 55%),
+    radial-gradient(800px 520px at 80% 25%, rgba(255,255,255,0.16), transparent 58%),
+    radial-gradient(900px 600px at 50% 90%, rgba(0,0,0,0.55), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.78));
+
+  /* subtle “fabric” ripples */
+  transform: rotate(-8deg);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* Animated sheen layer */
+.sheen {
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,0.06) 35%,
+      rgba(255,255,255,0.14) 45%,
+      rgba(255,255,255,0.06) 55%,
+      transparent 100%
+    );
+
+  filter: blur(2px);
+  animation: sheenMove 8s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes sheenMove {
+  0%   { transform: translateX(-20%) translateY(-10%); }
+  100% { transform: translateX(20%) translateY(10%); }
+}
+
+/* Optional faint grid for “tech/infra” vibe */
+.grid-tech {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  opacity: 0.25;
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 15, 20, 0.55);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+  }
+
+  .flagline {
+    background: linear-gradient(90deg, #f7c600 0%, #f7c600 33%, #1f4ed8 33%, #1f4ed8 66%, #dc2626 66%, #dc2626 100%);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(247,198,0,0.95), rgba(31,78,216,0.9));
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  .btn-donate {
+    background: linear-gradient(135deg, rgba(220,38,38,0.95), rgba(247,198,0,0.85));
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .btn-donate:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  .btn-ghost { @apply border border-white/12 bg-white/6 hover:bg-white/10; }
+
+  .pill { @apply rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs text-white/80; }
 }
