@@ -9,7 +9,7 @@ export default function Page() {
   const DONATE_URL =
     "https://www.savethechildren.org/us/where-we-work/venezuela";
 
-  const X_URL = "https://x.com/JusticeForVenezuelaSOL";
+  const X_URL = "https://x.com/Justice4VEN";
 
   return (
     <main className="flag-backdrop">
